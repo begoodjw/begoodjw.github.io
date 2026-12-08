@@ -122,5 +122,29 @@
       "JP": "スポーツビデオにスコアボードを簡単に適用および編集できます。"
     },
     "icon": "./icons/easy-scoreboard.png"
+  },
+  {
+    "id": "util-daitsso",
+    "name": {
+      "default": "유틸다있어"
+    },
+    "description": {
+      "default": "한번씩 꼭 찾게 되는 유틸들을 한곳에 모았습니다."
+    },
+    "stores": {
+      "ios": {
+        "url": "https://apps.apple.com/kr/app/id6840230426",
+        "countries": [
+          "KR"
+        ]
+      },
+      "android": {
+        "url": "https://play.google.com/store/apps/details?id=com.everydaytalk.util_daitsso",
+        "countries": [
+          "KR"
+        ]
+      }
+    },
+    "icon": "./icons/util-daitsso.png"
   }
 ]
