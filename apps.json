@@ -50,10 +50,10 @@
   {
     "id": "workout-log",
     "name": {
-      "default": "헬스 기록부"
+      "default": "초간편 운동기록부"
     },
     "description": {
-      "default": "그날의 운동을 기록하고, 다시 꺼내보는 나만의 헬스 기록부."
+      "default": "그날의 운동을 기록하고, 다시 꺼내보는 나만의 운동 기록부."
     },
     "stores": {
       "ios": {
