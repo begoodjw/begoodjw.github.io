@@ -83,28 +83,25 @@ try {
   const response = await fetch(demo ? './apps.example.json' : './apps.json', { cache: 'no-cache' });
   if (!response.ok) throw new Error('Catalog unavailable');
   const apps = await response.json();
-  const requested = (query.get('country') || '').toUpperCase();
-  const browserRegion = new Intl.Locale(navigator.language).region;
-  const regions = new Set(['KR', 'US', 'JP']);
-  for (const code of [requested, browserRegion]) {
-    if (/^[A-Z]{2}$/.test(code || '')) regions.add(code);
-  }
-  for (const app of apps) {
-    for (const store of Object.values(app.stores || {})) {
-      if (Array.isArray(store.countries)) store.countries.forEach(code => regions.add(code));
-    }
-  }
-  const options = [...regions].map(code => [code, names.of(code)]);
-  options.sort((a, b) => a[1].localeCompare(b[1], language));
-  country.add(new Option(copy.worldwide, 'global'));
-  for (const [code, label] of options) country.add(new Option(label, code));
-  country.value = requested === 'GLOBAL' ? 'global'
-    : regions.has(requested) ? requested : browserRegion || 'global';
+  const locale = new Intl.Locale(navigator.language).maximize();
+  const localRegion = { ko: 'KR', ja: 'JP' }[preferredLanguage]
+    || (preferredLanguage === locale.language ? locale.region : new Intl.Locale(language).maximize().region);
   platform.value = ['ios', 'android'].includes(query.get('platform')) ? query.get('platform') : 'all';
+
+  function updateCountries(preferLocal) {
+    const hasRegionalApp = apps.some(app => app.id !== query.get('from')
+      && availableStores(app, localRegion, platform.value).some(([, store]) => Array.isArray(store.countries)));
+    country.replaceChildren(new Option(copy.worldwide, 'global'));
+    if (hasRegionalApp) country.add(new Option(names.of(localRegion), localRegion));
+    country.value = hasRegionalApp && preferLocal ? localRegion : 'global';
+  }
+
+  updateCountries(query.get('country')?.toLowerCase() !== 'global');
   for (const [control, key] of [[country, 'country'], [platform, 'platform']]) {
     control.addEventListener('change', () => {
       const url = new URL(location.href);
       url.searchParams.set(key, control.value);
+      if (control === platform) updateCountries(country.value !== 'global');
       history.replaceState(null, '', url);
       render(apps);
     });
