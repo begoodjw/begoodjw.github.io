@@ -57,7 +57,7 @@
     },
     "stores": {
       "ios": {
-        "url": "https://apps.apple.com/kr/app/id6796747534",
+        "url": "https://apps.apple.com/kr/app/%EC%B4%88%EA%B0%84%ED%8E%B8-%EC%9A%B4%EB%8F%99%EA%B8%B0%EB%A1%9D%EB%B6%80/id6796747534",
         "countries": [
           "KR"
         ]
@@ -68,6 +68,24 @@
           "KR"
         ]
       }
+    },
+    "icon": "./icons/workout-log2.png"
+  },
+  {
+    "id": "workout-log-jp",
+    "name": {
+      "default": "超かんたん運動ログ"
+    },
+    "description": {
+      "default": "その日の運動をさっと記録。いつでも振り返れる、自分だけの運動ログ。"
+    },
+    "stores": {
+      "ios": {
+        "url": "https://apps.apple.com/jp/app/%E8%B6%85%E3%81%8B%E3%82%93%E3%81%9F%E3%82%93%E9%81%8B%E5%8B%95%E3%83%AD%E3%82%B0/id6846995733",
+        "countries": [
+          "JP"
+        ]
+      },
     },
     "icon": "./icons/workout-log2.png"
   },
